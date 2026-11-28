@@ -1,0 +1,42 @@
+{
+ "/operator/": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/US_Air_Force_%27Thunderbirds%27_perform_at_Rockford_AirFest_140608-F-PM992-269.jpg/960px-US_Air_Force_%27Thunderbirds%27_perform_at_Rockford_AirFest_140608-F-PM992-269.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:US_Air_Force_%27Thunderbirds%27_perform_at_Rockford_AirFest_140608-F-PM992-269.jpg",
+  "author": "Master Sgt. Stan Parker",
+  "license": "パブリックドメイン",
+  "licenseUrl": "",
+  "alt": "編隊を組んで飛ぶ米空軍サンダーバーズの6機"
+ },
+ "/contact/": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/F-16_Thunderbird_on_its_takeoff_roll_%282623181293%29.jpg/960px-F-16_Thunderbird_on_its_takeoff_roll_%282623181293%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:F-16_Thunderbird_on_its_takeoff_roll_(2623181293).jpg",
+  "author": "Frank Kovalchek from Anchorage, Alaska, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "滑走路を走るサンダーバーズのF-16"
+ },
+ "/disclaimer/": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Thunderbirds_Arrive_for_U_S_Air_Force_Academy_Graduation_Flyover_%289714741%29.jpg/960px-Thunderbirds_Arrive_for_U_S_Air_Force_Academy_Graduation_Flyover_%289714741%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thunderbirds_Arrive_for_U_S_Air_Force_Academy_Graduation_Flyover_(9714741).jpg",
+  "author": "U.S. Space Force photo by Tiana Williams",
+  "license": "パブリックドメイン",
+  "licenseUrl": "",
+  "alt": "駐機場のサンダーバーズのF-16"
+ },
+ "/editorial-policy/": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Thunderbirds_Diamond_formation_-_Aviation_Nation_2019.jpg/960px-Thunderbirds_Diamond_formation_-_Aviation_Nation_2019.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thunderbirds_Diamond_formation_-_Aviation_Nation_2019.jpg",
+  "author": "Noah Wulf",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "alt": "ひし形の編隊で飛ぶサンダーバーズ"
+ },
+ "/privacy/": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Thunderbirds%2C_Artemis_II_Celebrate_America_250_with_Flyover_%289527022%29.jpg/960px-Thunderbirds%2C_Artemis_II_Celebrate_America_250_with_Flyover_%289527022%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thunderbirds,_Artemis_II_Celebrate_America_250_with_Flyover_(9527022).jpg",
+  "author": "U.S. Air Force photo by Senior Airman Yendi Borjas",
+  "license": "パブリックドメイン",
+  "licenseUrl": "",
+  "alt": "海沿いの上空を編隊で飛ぶサンダーバーズ"
+ }
+}
