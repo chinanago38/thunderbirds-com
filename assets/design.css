@@ -140,3 +140,7 @@ footer.site p a:hover{background:#fff;color:var(--deep)}
   .crumb{border-radius:12px}
 }
 :root{--deep:#14213d;--water:#b3121f;--accent:#1d4e9e;--green:#59697a;--sky:#f8e1e3}
+.dz-credits{font-size:.74rem;margin:8px 0 18px;color:#4a5a6a}
+.dz-credits summary{cursor:pointer;padding:6px 0}
+.dz-credits ul{margin:4px 0 0;padding-left:1.3em;line-height:1.6}
+.dz-gal .gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
