@@ -144,3 +144,5 @@ footer.site p a:hover{background:#fff;color:var(--deep)}
 .dz-credits summary{cursor:pointer;padding:6px 0}
 .dz-credits ul{margin:4px 0 0;padding-left:1.3em;line-height:1.6}
 .dz-gal .gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+main table th,main table td{overflow-wrap:break-word}
+@media(max-width:600px){main table.dz-cmp th,main table.dz-cmp td{padding:8px 6px;font-size:.8rem}.block table.dz-cmp th:first-child,.block table.dz-cmp td:first-child{min-width:5.3em}}
