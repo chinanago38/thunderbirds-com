@@ -1,19 +1,43 @@
 name: IndexNow
-# main に push されたら、公開を待ってから sitemap.xml の全URLを IndexNow（Bing など）に送る
+# main に push されたら、公開を待ってから「変わった面」だけを IndexNow（Bing など）に送る
+# 送るのは、前の版と比べて中身が変わり、sitemap.xml に載っている面だけ。前の版が分からない時と手で動かした時は送らない
 on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   submit:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pick changed pages
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          HOST=xn--vckkr8d3i3bb.com
+          : > urls.txt
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<\/\?loc>//g' | sort -u > map.txt
+            git -c core.quotePath=false diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" -- '*.html' | sed -e 's#index\.html$##' -e "s#^#https://$HOST/#" | sort -u > changed.txt
+            comm -12 map.txt changed.txt > urls.txt
+          fi
+          echo "n=$(wc -l < urls.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          cat urls.txt
       - name: Wait for GitHub Pages deploy
+        if: steps.pick.outputs.n != '0'
         run: sleep 120
-      - name: Submit sitemap URLs to IndexNow
+      - name: Submit changed URLs to IndexNow
+        if: steps.pick.outputs.n != '0'
         run: |
           HOST=xn--vckkr8d3i3bb.com
           KEY=4863d5714b72ab9b467a44862fc2ac31
-          URLS=$(curl -fsSL "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<\/\?loc>//g' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
-          BODY=$(python3 -c "import json,sys;print(json.dumps({'host':'$HOST','key':'$KEY','keyLocation':'https://$HOST/$KEY.txt','urlList':json.loads(sys.argv[1])}))" "$URLS")
-          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" -d "$BODY"
+          BODY=$(HOST="$HOST" KEY="$KEY" python3 -c "import json,os;h=os.environ['HOST'];k=os.environ['KEY'];u=[l.strip() for l in open('urls.txt') if l.strip()];print(json.dumps({'host':h,'key':k,'keyLocation':'https://'+h+'/'+k+'.txt','urlList':u}))")
+          CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" -d "$BODY")
+          echo "IndexNow HTTP $CODE"
+          case "$CODE" in 200|202) ;; *) exit 1;; esac
