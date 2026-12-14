@@ -13,6 +13,8 @@ import design
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://xn--vckkr8d3i3bb.com"
 CSS_VER = "20261129e"
+# GA4（このサイトの登録・2026-12-14 台帳237）
+GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-980DBCMRD3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-980DBCMRD3');</script>"""
 AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1061443138303693" crossorigin="anonymous"></script>'
 NAV = [("サンダーバーズとは", "/about/thunderbirds/")]
 SECTION_NAME = {"about": ("基礎知識", "/about/")}
@@ -499,6 +501,7 @@ def render(url, title, desc, body):
 <link rel="stylesheet" href="/assets/style.css?v={CSS_VER}">
 <link rel="stylesheet" href="/assets/design.css?v={CSS_VER}">
 {AD}
+{GA}
 </head>
 <body>
 <header class="site"><div class="wrap">
