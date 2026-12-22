@@ -545,3 +545,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+if __name__ == "__main__":
+    # 2026-12-23 見えるパンくず（class="pkz"）と構造化データ（id="pkz-ld"）を、作り直したページに git の HEAD の版から写す（消さない）。node が無い時は飛ばす
+    import os as _os, subprocess as _sp, shutil as _sh
+    if _sh.which("node"): _sp.run(["node", "-e", "require('./tools/pkz-keep.js').fromGit(process.cwd(), '.')"], cwd=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), check=False)
